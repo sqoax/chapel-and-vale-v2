@@ -7,7 +7,7 @@ These instructions apply to the entire repository. Read them before inspecting o
 - Treat `main` and `origin/main` as the source of truth. Check `git status -sb`, fetch `origin/main`, and confirm the branch is current before editing.
 - The live portfolio backend is the Cloudflare Worker in `worker-api/`.
 - `server/` is the old local proof of concept. Do not update it for production portfolio changes unless the user explicitly asks for POC work.
-- The production frontend is the Vite/React site in `src/`, deployed through GitHub Pages with the custom domain declared in `public/CNAME`.
+- The deployed site is the static page in `v2/`, published as it is by `.github/workflows/pages.yml` to chapelandvale.com (December 2026, by the owner's decision). The Vite/React fund site in `src/` is kept but no longer deployed; the notes about the frontend below describe that app.
 - Do not replace the GitHub Pages frontend, custom domain, Cloudflare Worker, D1 history, or Alpaca/IEX pricing architecture during routine portfolio updates.
 
 ## Where live portfolio data is configured

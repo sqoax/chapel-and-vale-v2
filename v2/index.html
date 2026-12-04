@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapel &amp; Vale</title>
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/inter-cv.woff2" as="font" type="font/woff2" crossorigin>
+<noscript><style>video { display: none; }</style></noscript>
+<style>
+/* Inter (Display optical size, Regular), subset to the eight letters used.
+   SIL Open Font License 1.1, see fonts/Inter-LICENSE.txt */
+@font-face {
+  font-family: "Inter CV";
+  src: url("fonts/inter-cv.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --page: #FAFAF8;
+  --ink: #20202B;
+
+  /* Inter at opsz 32: cap height = ascender - descender = 0.72754 em,
+     so trimming a line box to cap top / baseline is the same amount
+     top and bottom: lh/2 - 0.36377 em. */
+  --lh: 0.9;
+  --track: -0.03;                      /* em */
+  /* ink width of "Chapel" in em: 2.9888 kerned at zero tracking
+     (measured in the browser), less five letter gaps of tracking */
+  --ink-w: calc(2.9888 + 5 * var(--track));
+
+  /* the video frame: 1920 x 1320, sculpture ink centre at 48.26 % */
+  --video-ar: 1.454545;
+  --video-drop: 1.74%;
+}
+
+html {
+  background: var(--page);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+/* Two halves. The column is the ink width of "Chapel"; the sculpture's
+   column mirrors it. Whatever width is left is shared margin : gutter :
+   margin = 0.353 : 0.294 : 0.353 (6 % : 5 % : 6 % at full width). */
+main {
+  --W: min(100vw, 215svh);              /* ultrawide: hold the proportion */
+  --col: min(calc(var(--W) * 0.415), 68svh);
+  --fs: calc(var(--col) / var(--ink-w));
+  --k: 1.24;                            /* video frame width / column */
+  --rest: calc(var(--W) - 2 * var(--col));
+
+  display: grid;
+  grid-template-columns: var(--col) var(--col);
+  column-gap: calc(var(--rest) * 0.294);
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 100svh;
+  min-height: 100dvh;
+}
+
+h1 {
+  margin: 0;
+  margin-block: calc((var(--lh) / 2 - 0.36377) * -1em);
+  font-family: "Inter CV", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: var(--fs);
+  line-height: var(--lh);
+  letter-spacing: calc(var(--track) * 1em);
+  font-kerning: normal;
+  font-variation-settings: "opsz" 32;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--ink);
+  white-space: nowrap;
+}
+h1 span { display: block; }
+/* optical left edge: remove each first letter's side bearing, then let
+   the round C and the & overhang the straight-edged V very slightly */
+h1 .l1 { margin-left: -0.056em; }
+h1 .l2 { margin-left: -0.044em; }
+h1 .l3 { margin-left: -0.0098em; }
+
+figure {
+  /* the video frame: k x the column, never wider than the viewport */
+  --frame: min(calc(var(--col) * var(--k)), 100vw);
+  margin: 0;
+  position: relative;
+  width: var(--col);
+  height: calc(var(--frame) / var(--video-ar));
+  justify-self: center;
+}
+figure img,
+figure video {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--frame) / 2);
+  width: var(--frame);
+  height: 100%;
+  object-fit: contain;
+  transform: translateY(var(--video-drop));
+  /* The frames are laid on a background three levels lighter than the
+     page; darken then leaves the page colour exactly wherever the frame
+     is empty, however a decoder rounds it (measured: 252,253,250 for the
+     10-bit video, 253,253,251 for the stills, against 250,250,248). */
+  mix-blend-mode: darken;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+figure picture { display: contents; }
+video::-webkit-media-controls,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+video.off { display: none; }
+/* both layers use darken, so the still must go once the video shows */
+figure.live img { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  video { display: none; }
+}
+
+/* Portrait and narrow screens: the name first, the sculpture below,
+   both on one column centred in the viewport. Name + gap + sculpture
+   take about 84 % of the small viewport height; below 240 px of column
+   the page scrolls instead of shrinking further. */
+@media (max-aspect-ratio: 1/1) {
+  main {
+    --m: max(20px, 6.4vw);
+    --col: clamp(min(100vw - 2 * var(--m), 240px), 47svh, 100vw - 2 * var(--m));
+    --k: 1.18;
+    grid-template-columns: var(--col);
+    column-gap: 0;
+    row-gap: calc(var(--fs) * 0.33);
+    align-content: center;
+    padding-block: max(var(--m), env(safe-area-inset-top)) max(var(--m), env(safe-area-inset-bottom));
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="l1">Chapel</span> <span class="l2">&amp;</span> <span class="l3">Vale</span></h1>
+  <figure>
+    <picture>
+      <source type="image/avif" srcset="media/sculpture-v2-1080.avif 1080w, media/sculpture-v2-1920.avif 1920w" sizes="(max-aspect-ratio: 1/1) 104vw, 52vw">
+      <source type="image/webp" srcset="media/sculpture-v2-1080.webp 1080w, media/sculpture-v2-1920.webp 1920w" sizes="(max-aspect-ratio: 1/1) 104vw, 52vw">
+      <img src="media/sculpture-v2-1920.jpg" srcset="media/sculpture-v2-1080.jpg 1080w, media/sculpture-v2-1920.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 104vw, 52vw" width="1920" height="1320" alt="A sculpture in polished black metal: the letters C and V with an ampersand between them, in the same typeface as the name, made solid." fetchpriority="high" decoding="async">
+    </picture>
+    <video width="1920" height="1320" muted autoplay loop playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true" tabindex="-1">
+      <!-- larger screens at high pixel density get the 1920 master size -->
+      <source media="(prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1/1) and (min-width: 1000px) and (min-resolution: 1.5dppx), (prefers-reduced-motion: no-preference) and (min-width: 2200px)" src="media/sculpture-v2-1920-av1.mp4" type='video/mp4; codecs="av01.0.12M.10"'>
+      <source media="(prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1/1) and (min-width: 1000px) and (min-resolution: 1.5dppx), (prefers-reduced-motion: no-preference) and (min-width: 2200px)" src="media/sculpture-v2-1920-hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L150.B0"'>
+      <source media="(prefers-reduced-motion: no-preference) and (min-aspect-ratio: 1/1) and (min-width: 1000px) and (min-resolution: 1.5dppx), (prefers-reduced-motion: no-preference) and (min-width: 2200px)" src="media/sculpture-v2-1920-h264.mp4" type='video/mp4; codecs="avc1.640032"'>
+      <source media="(prefers-reduced-motion: no-preference)" src="media/sculpture-v2-1080-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'>
+      <source media="(prefers-reduced-motion: no-preference)" src="media/sculpture-v2-1080-hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L120.B0"'>
+      <source media="(prefers-reduced-motion: no-preference)" src="media/sculpture-v2-1080-h264.mp4" type='video/mp4; codecs="avc1.640028"'>
+    </video>
+  </figure>
+</main>
+<script>
+/* The poster underneath is the first frame of the loop, so the video simply
+   appears over it when it starts. If it cannot play (no supported source,
+   autoplay refused, reduced motion) it is removed and the still remains. */
+(function () {
+  var v = document.querySelector("video");
+  if (!v) return;
+  var still = matchMedia("(prefers-reduced-motion: reduce)");
+  var fig = v.parentNode;
+  function live() { fig.classList.add("live"); }
+  function off() { v.pause(); v.classList.add("off"); fig.classList.remove("live"); }
+  if (still.matches || !v.querySelector("source")) { off(); return; }
+  if (still.addEventListener) still.addEventListener("change", function (e) { if (e.matches) off(); });
+  if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(live);
+  else v.addEventListener("playing", live, { once: true });
+  var p = v.play();
+  if (p && p.catch) p.catch(off);
+})();
+</script>
+</body>
+</html>

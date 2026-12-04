@@ -1,9 +1,12 @@
 name: Deploy GitHub Pages
 
+# Publishes v2/, the Chapel & Vale page with the turning C&V sculpture, as it
+# is: a static page with no build step. The fund app in src/ is kept in this
+# repository but is no longer what the site serves.
+
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -21,44 +24,25 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.13.0
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Worker dependencies
-        run: npm ci --prefix worker-api
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Build and test
-        run: npm test
-        env:
-          VITE_FUND_API_URL: ${{ vars.VITE_FUND_API_URL }}
-
-      - name: Test Worker
-        run: npm test --prefix worker-api
-
-      - name: Validate Worker build and configuration
-        run: npm run check --prefix worker-api
+      - name: Check that every file the page references exists
+        run: |
+          missing=0
+          for r in $(grep -oE '(src|href|poster)="[^"]*"|srcset="[^"]*"' v2/index.html \
+                     | sed -E 's/^[a-z]+="(.*)"$/\1/' | tr ',' '\n' | awk '{print $1}' \
+                     | grep -vE '^(data:|https?:|#|$)' | sort -u); do
+            if [ -f "v2/$r" ]; then echo "ok $r"; else echo "::error::missing v2/$r"; missing=1; fi
+          done
+          exit $missing
 
       - name: Configure Pages
-        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: v2
 
   deploy:
-    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:

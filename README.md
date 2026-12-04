@@ -1,7 +1,29 @@
 # Chapel & Vale
 
-The public Chapel & Vale website, deployed as a static frontend through GitHub
-Pages at `chapelandvale.com`.
+The public Chapel & Vale website, deployed through GitHub Pages at
+`chapelandvale.com`.
+
+## The live site: `v2/`
+
+Since December 2026 the site is `v2/`: one static page, the Chapel & Vale
+wordmark with the turning C&V sculpture. `.github/workflows/pages.yml`
+publishes the folder as it is on every push to `main`. There is no build step.
+
+- `v2/index.html` is the page.
+- `v2/fonts/` holds the Inter subset it uses, with Inter's licence.
+- `v2/media/sculpture-v2-*` are the posters (AVIF, WebP, JPEG) and the videos
+  (AV1, HEVC, H.264) at 1920 and 1080 wide.
+
+The page and its media are made in the separate sculpture project and copied
+here unchanged. To update the site, replace those files and push to `main`.
+
+This repository began as a copy of `sqoax/chapel-and-vale`, with its full
+history. The fund site described below (the Vite app in `src/` and the
+Cloudflare Worker in `worker-api/`) is kept as it was, but its frontend is no
+longer deployed from here. The Worker is deployed by hand with Wrangler and is
+unaffected.
+
+## The fund site (no longer deployed)
 
 ## Architecture
 
